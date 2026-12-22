@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: Health Export Sync</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a href="setup.html">Setup</a>
+    <a href="sheet.html">Your sheet</a>
+    <a href="ai.html">Use with AI</a>
+    <a href="help.html">Help</a>
+    <a class="on" href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main class="narrow">
+  <h1>Privacy</h1>
+  <p class="lead">Short version: your health data goes from your phone to your own Google account, and nowhere else. There is no server, no account with us, no analytics and no ads.</p>
+
+  <h2>Where your data goes</h2>
+<ol class="tight">
+<li>The app reads Health Connect on your phone, only for the data types you allow.</li>
+<li>When you tap <b>Sign in with Google</b>, the app creates one spreadsheet in <b>your</b> Google Drive and writes your records into it over HTTPS, using Google's Sheets API. That's the end of the line.</li>
+</ol>
+<p>The project has no server of its own, so the developer never sees, stores or receives your data. Google stores your sheet like any other file in your Drive, under Google's own privacy terms.</p>
+
+<h2>What the app can see in your Google account</h2>
+<p>It asks Google for two things only:</p>
+<ul class="tight">
+<li><b>drive.file</b>: the files this app created. In practice that is the one sheet it makes. It cannot see, open or change any other file in your Drive.</li>
+<li><b>email</b>: your email address, only to show which account is connected.</li>
+</ul>
+<p>You can remove the app's access at any time in your Google Account under <b>Security &gt; Third-party apps</b>, or with <b>Advanced &gt; Disconnect</b> in the app. The sheet stays in your Drive until you delete it.</p>
+
+<h2>What stays on your phone</h2>
+<p>To work out your summaries without a server, the app keeps a private copy of what it wrote to your sheet in its own storage on the phone. Other apps cannot read it, it is not included in phone backups, and it is deleted when you uninstall the app or tap Disconnect. The app also keeps your sync settings and a log of the last 10 syncs (times and counts only).</p>
+
+<h2>Keep the sheet private</h2>
+<p>The sheet the app makes is private to you. If you share it, check <b>Share &gt; General access</b> is <b>Restricted</b> afterwards.</p>
+<p>Be careful with anything you turn on to share data on purpose, such as attaching the sheet to an AI assistant. Those tools then see your data under their own terms.</p>
+
+<h2>Without Google sign-in (setup code)</h2>
+<p>On phones without Google sign-in you can instead paste a script into your own sheet and connect with its setup code. Then the app sends records to that script, which runs in your Google account, as you. The setup code is the key to the script: anyone who has it can <b>add or change</b> data in your sheet, but not read it. If it leaks, click <b>Health Sync &gt; Reset connection</b> in the sheet and paste the new code into the app.</p>
+
+<h2>Permissions the app asks for</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Permission</th><th>Why</th></tr>
+    <tr><td>Health Connect read permissions</td><td>To read the data you choose to copy. Read only: the app never writes or deletes health data.</td></tr>
+    <tr><td>Read in the background</td><td>So syncing works while you're not using the app.</td></tr>
+    <tr><td>Read past data</td><td>So Full History can copy more than the last 30 days.</td></tr>
+    <tr><td>Internet</td><td>To send the data to your sheet.</td></tr>
+    <tr><td>Notifications</td><td>To tell you if a sync fails.</td></tr>
+    <tr><td>Ignore battery optimisation (you choose)</td><td>So the phone doesn't stop the automatic sync.</td></tr>
+  </table></div>
+
+  <h2>Stopping and deleting</h2>
+  <p>Uninstall the app to stop it; that also deletes its copy on the phone. Delete the sheet to delete the data in Google Drive. In Health Connect and in your Google Account you can remove the app's access at any time.</p>
+
+  <h2>Check it yourself</h2>
+  <p>All the code is public on <a data-link="repo" href="#">GitHub</a>: the app, and the summary code it runs on your phone, which is the same file as the optional sheet script.</p>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

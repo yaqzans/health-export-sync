@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Test builds only: lets "Add sample data" write made-up records, so the app can be tested on a phone with no watch. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.health.WRITE_STEPS" />
+    <uses-permission android:name="android.permission.health.WRITE_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE" />
+    <uses-permission android:name="android.permission.health.WRITE_SLEEP" />
+    <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+    <uses-permission android:name="android.permission.health.WRITE_WEIGHT" />
+    <uses-permission android:name="android.permission.health.WRITE_ACTIVE_CALORIES_BURNED" />
+    <application>
+        <!-- The data screens with made-up numbers: adb shell am start -n com.healthexport.sync/.debug.PreviewActivity -->
+        <activity android:name=".debug.PreviewActivity" android:exported="true" android:theme="@style/Theme.HealthExportSync" />
+        <receiver android:name=".debug.DebugSyncReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="com.healthexport.sync.DEBUG_AUTO_SYNC" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

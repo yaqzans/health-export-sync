@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A heart with a pulse line, inside the 66dp safe zone. Same drawing as docs/icon.svg. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,77 C38,66 31,57 31,47 C31,39 37,33.5 43.5,33.5 C48,33.5 52,36 54,40 C56,36 60,33.5 64.5,33.5 C71,33.5 77,39 77,47 C77,57 70,66 54,77 Z" />
+    <path
+        android:pathData="M37,53 L47,53 L51,45 L57,61 L61,53 L71,53"
+        android:strokeColor="#0B6B57"
+        android:strokeWidth="3.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

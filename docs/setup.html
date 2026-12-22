@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup guide: Health Export Sync</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a class="on" href="setup.html">Setup</a>
+    <a href="sheet.html">Your sheet</a>
+    <a href="ai.html">Use with AI</a>
+    <a href="help.html">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>Setup guide</h1>
+  <p class="lead">About 5 minutes, all on your phone. You need your phone and your Google account. You don't need a computer.</p>
+  <div class="note">Before you start: your watch or fitness app must save its data to <b>Health Connect</b>. Most do: Fitbit, Samsung Health, Google Fit, Garmin, Withings, Oura and many more. If you are not sure, open Health Connect on your phone and look under <b>App permissions</b>.</div>
+
+  <!-- STEP 1 -->
+  <section class="step big" id="step1">
+    <div class="text">
+      <h2><span class="step-num">1</span>Install the app</h2>
+      <ol class="tight">
+        <li>Open this page on your phone.</li>
+        <li>Tap <a data-link="apk" href="#"><b>Download the app</b></a>.</li>
+        <li>When the download is done, tap the file to open it.</li>
+        <li>Your phone may say it can't install apps from this source. Tap <b>Settings</b>, switch on <b>Allow from this source</b>, go back, and tap <b>Install</b>.</li>
+        <li>If Google Play Protect asks about the app, choose to install anyway. The code is public: anyone can read it on GitHub.</li>
+      </ol>
+      <p>Older versions are on the <a data-link="releases" href="#">releases page</a>.</p>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step big" id="step2">
+    <div class="text">
+      <h2><span class="step-num">2</span>Allow health data</h2>
+      <ol class="tight">
+        <li>Open <b>Health Export Sync</b>. If it asks to send notifications, tap <b>Allow</b>. That is how it tells you when something goes wrong.</li>
+        <li>You see <b>Set up in 2 steps</b>. Under step 1, tap <b>Allow health data</b>.</li>
+      </ol>
+      <div class="note">On Android 13 and older, Health Connect is a separate app. If it is missing, the app shows an <b>Open Play Store</b> button. Install Health Connect, then come back and tap <b>Allow health data</b>.</div>
+    </div>
+    <figure class="shot">
+      <img src="shots/setup.png" alt="The app's first screen, titled Set up in 2 steps, with the Allow health data button under step 1">
+      <figcaption>The first screen. Tap Allow health data.</figcaption>
+    </figure>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step big" id="step3">
+    <div class="text">
+      <h2><span class="step-num">3</span>Say yes in Health Connect</h2>
+      <p>Health Connect opens and lists the kinds of data the app wants to read.</p>
+      <ol class="tight">
+        <li>Tap <b>Allow all</b> at the top. All the switches turn on.</li>
+        <li>Tap <b>Allow</b> at the bottom.</li>
+      </ol>
+      <p>The app only reads. It never changes or deletes anything in Health Connect.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/step-3.png" alt="Health Connect permission screen with the Allow all switch turned on and the Allow button at the bottom">
+      <figcaption>Health Connect. Turn on Allow all, then tap Allow.</figcaption>
+    </figure>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step big" id="step4">
+    <div class="text">
+      <h2><span class="step-num">4</span>Allow the extra access</h2>
+      <p>Next you see a screen called <b>Allow additional access</b>.</p>
+      <ol class="tight">
+        <li>Switch on <b>Access past data</b>. Without it, the app can only read the last 30 days.</li>
+        <li>Switch on <b>Access data in the background</b>. Without it, the app only syncs while you have it open.</li>
+        <li>Tap <b>Allow</b>.</li>
+      </ol>
+      <p>Back in the app, step 1 now has a tick.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/step-4.png" alt="Health Connect screen called Allow additional access, with Access past data and Access data in the background both switched on">
+      <figcaption>Both switches on, then tap Allow.</figcaption>
+    </figure>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step big" id="step5">
+    <div class="text">
+      <h2><span class="step-num">5</span>Sign in with Google</h2>
+      <ol class="tight">
+        <li>Under step 2, tap <b>Sign in with Google</b>.</li>
+        <li>Pick your Google account.</li>
+        <li>Tap <b>Continue</b> on the Google screens.</li>
+        <li><b>Important:</b> one Google screen lists "See, edit, create, and delete only the specific Google Drive files you use with this app" with an empty box on the right. <b>Tick that box</b>, then tap <b>Continue</b>. Without it the app cannot make your sheet (it will remind you).</li>
+      </ol>
+      <p>While the app is new, Google may first show "Google hasn't verified this app". Tap <b>Continue</b>.</p>
+      <p>The app makes one spreadsheet called <b>Health Export Sync</b> in your Google Drive. It can only see that one file, nothing else in your Drive. The first sync starts by itself.</p>
+    </div>
+    <figure class="shot">
+      <img src="img/step-5.png" alt="Google account picker asking which account to use with Health Export Sync">
+      <figcaption>Google asks which account to use. Pick yours.</figcaption>
+    </figure>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step big" id="step6">
+    <div class="text">
+      <h2><span class="step-num">6</span>Done</h2>
+      <p>The light in the top corner turns green and says <b>Synced</b>. The app has three pages:</p>
+      <ul>
+        <li><b>Today:</b> your steps, last night's sleep, heart rate, what is unusual this week, and your workouts.</li>
+        <li><b>Trends:</b> every number your devices record. Tap one for its 7, 30 or 90 day chart.</li>
+        <li><b>Sync:</b> the full status, <b>Sync now</b>, <b>Open my sheet</b> and the settings.</li>
+      </ul>
+      <p>The app only shows things your devices record. <a href="sheet.html">What each tab of the sheet means</a>.</p>
+      <p>From now on it syncs by itself every 6 hours, even when the app is closed. It also catches up while the phone charges on Wi-Fi.</p>
+    </div>
+    <figure class="shot">
+      <img src="shots/today.png" alt="The Today screen: a steps ring, last night's sleep, resting heart rate, and a green light that says Synced">
+      <figcaption>Green light and your numbers. You're set.</figcaption>
+    </figure>
+  </section>
+
+  <h2 id="keep-syncing">Keep it syncing</h2>
+  <p>Many phones stop apps in the background to save battery. Two taps on the <b>Sync</b> page help with that:</p>
+  <ol class="tight">
+    <li>Tap <b>Let it run in the background (recommended)</b> and allow it. On most phones this means the battery setting <b>Unrestricted</b>.</li>
+    <li>If syncing still stops now and then, tap <b>Sync stops sometimes? Tips for</b> (your brand). It lists the extra settings for your phone and has an <b>Open the setting</b> button.</li>
+  </ol>
+  <p>You can change how often it syncs under <b>Automatic sync</b>: every 1, 6, 12 or 24 hours. 6 hours is a good choice.</p>
+  <p>Want to check it from your home screen? Add the <b>Health sync status</b> widget (press and hold an empty spot on the home screen, then <b>Widgets</b>). It shows the same status light.</p>
+
+  <h2 id="status">What the status light means</h2>
+  <p>Whenever something needs you, the app shows one button that fixes it. Tap that button.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Light</th><th>What it means</th><th>What to do</th></tr>
+    <tr><td><span class="light green"></span>Green</td><td>All good. It says <i>Synced</i> and how long ago, when the next sync is, and <i>Connected to</i> your account.</td><td>Nothing.</td></tr>
+    <tr><td><span class="light amber"></span>Amber</td><td>Working, but something is in the way. For example: the sync is late, the battery setting holds the app back, Health Connect asked to slow down, or the phone can't reach Google.</td><td>Usually it fixes itself. If a button shows, tap it.</td></tr>
+    <tr><td><span class="light red"></span>Red</td><td>Syncing has stopped. For example: you are signed out of Google, the sheet was deleted or is full, the health permission was removed, or it keeps failing.</td><td>Tap the button under the message, for example <b>Sign in again</b> or <b>Make a new sheet</b>.</td></tr>
+    <tr><td><span class="light grey"></span>Grey</td><td>Not set up yet.</td><td>Do steps 2 to 5 above.</td></tr>
+  </table></div>
+  <p>More on each message in <a href="help.html#status">Help</a>.</p>
+
+  <h2 id="by-hand">Doing it by hand</h2>
+  <p>All of these are on the <b>Sync</b> page.</p>
+  <ul>
+    <li><b>Sync now</b> sends new data right away. You can close the app while it runs.</li>
+    <li><b>Copy up to a year of history</b> (under <b>Older data</b>) adds older data. The first sync copies the last 30 days. This adds up to a year more, in the background. It can take a while.</li>
+    <li><b>Show sync log</b> (also under <b>Older data</b>) lists recent syncs, if you want to see what happened.</li>
+  </ul>
+
+  <h2>Two optional extras</h2>
+  <ul>
+    <li><b>Tell it about you.</b> In the sheet, fill in the <b>My_Notes</b> tab (age, height, goals, conditions, medication). It makes AI answers much better. The app keeps what you type.</li>
+    <li><b>Log unusual days</b> in the <b>Events</b> tab: illness, travel, a new medication. See <a href="sheet.html#notes">My_Notes and Events</a>.</li>
+  </ul>
+
+  <h2>Updating later</h2>
+  <p>Download the new version from the <a data-link="releases" href="#">releases page</a> and install it over the old one. Your settings, sign-in and sheet stay.</p>
+
+  <h2>No Google sign-in on your phone?</h2>
+  <p>Some phones have no Google Play services, so <b>Sign in with Google</b> can't work. There is an older route for those: you paste a script into your own sheet and a setup code into the app. See <a href="setup-advanced.html">Setup without Google sign-in</a>.</p>
+
+  <p>Stuck? See <a href="help.html">Help</a>.</p>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Health Export Sync</string>
+    <string name="widget_description">Shows whether your health data is syncing to your sheet</string>
+</resources>

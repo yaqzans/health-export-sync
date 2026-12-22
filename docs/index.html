@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Health Export Sync: your Android health data, in a Google Sheet any AI can read</title>
+<meta name="description" content="A free Android app that copies your health data into your own Google Sheet, automatically, so ChatGPT, Gemini, Claude or any other AI can read it.">
+<meta property="og:title" content="Health Export Sync">
+<meta property="og:description" content="Your Android health data in your own Google Sheet, ready for any AI. Free, no ads, no server.">
+<meta property="og:image" content="https://yaqzans.github.io/health-export/shots/today-dark.png">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a href="setup.html">Setup</a>
+    <a href="sheet.html">Your sheet</a>
+    <a href="ai.html">Use with AI</a>
+    <a href="help.html">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+  <section class="hero">
+    <div class="text">
+      <h1>Your health data, where any AI can read it.</h1>
+      <p class="lead">Health Export Sync copies everything your watch and fitness apps record into your own Google Sheet, by itself, every few hours. Then ask ChatGPT, Gemini, Claude or any other assistant about it.</p>
+      <div class="btns">
+        <a class="btn" href="https://github.com/yaqzans/health-export/releases/latest/download/HealthExportSync.apk">Download for Android</a>
+        <a class="btn ghost" href="setup.html">See the setup</a>
+      </div>
+      <p class="meta">Version 2.0.0, 17 MB, Android 9 or newer</p>
+      <div class="warn"><b>Early days:</b> Google sign-in is still in testing, so for now it only works for invited accounts. It opens to everyone soon.</div>
+      <div class="facts"><span>Free</span><span>No ads</span><span>No tracking</span><span>No server of ours</span></div>
+    </div>
+    <img class="device" src="shots/today-dark.png" alt="The Today screen: a steps ring, last night's sleep by stage, and resting heart rate">
+  </section>
+
+  <section class="feat" id="why">
+    <div class="text wide">
+      <h2>Why I made this</h2>
+      <p>I wanted to ask an AI about my own health data: how I sleep, what my heart rate is doing, whether the walking helps. On Android that data sits inside Health Connect, and there was no simple way to hand it over.</p>
+      <p>Some assistants have started adding their own connection, but it depends on which one you use, which country you live in and which plan you pay for. In December 2026, ChatGPT's and Claude's were US only, Claude's needed a paid plan, and I found none in the Gemini app.</p>
+      <p>Every one of them can read a table, though. So this app puts your data in a spreadsheet you own and keeps it up to date. Share it with whichever AI you like, and switch whenever you want.</p>
+    </div>
+  </section>
+
+  <section class="feat">
+    <div class="text">
+      <h2>Two steps, then it runs itself.</h2>
+      <p>Allow health data. Sign in with Google. The app makes the sheet, builds every tab, formats it and starts syncing. There is nothing to set up in the spreadsheet.</p>
+      <ul>
+        <li>Syncs every 1, 6, 12 or 24 hours, even when the app is closed</li>
+        <li>Up to a year of older data, if you want it</li>
+        <li>Your own tabs, notes and columns are left alone</li>
+      </ul>
+      <p><a href="setup.html">Setup, step by step with pictures</a></p>
+    </div>
+    <img class="device" src="shots/setup.png" alt="The first screen: Set up in 2 steps, allow health data and sign in with Google">
+  </section>
+
+  <section class="feat flip">
+    <div class="text">
+      <h2>A sheet written for an AI to read.</h2>
+      <p>A year of raw readings is too much for any chat. So the sheet also keeps a short brief: your averages, your normal range, what changed this week, recent workouts and patterns.</p>
+      <ul>
+        <li>One cell holds all of it. Copy, paste into any chat, ask</li>
+        <li>Or connect your assistant to Google Drive and give it the link</li>
+        <li>Add your age, goals and medication for better answers</li>
+      </ul>
+      <p><a href="ai.html">How to use it with an AI</a></p>
+    </div>
+    <div class="chat" aria-label="Example of a question and an answer, with made-up numbers">
+      <p class="from">Example, with made-up numbers</p>
+      <p class="you">Here is my health data. Why have I felt tired this week?</p>
+      <p class="ai">You slept 6h 10m a night, against your usual 7h 5m, and went to bed about 50 minutes later. Your resting heart rate is up 4 bpm too. The late nights are the first thing I would look at.</p>
+    </div>
+  </section>
+
+  <section class="feat">
+    <div class="text">
+      <h2>You can just look, too.</h2>
+      <p>The app shows the same numbers without opening the sheet: today so far, last night's sleep, and what is different from <b>your</b> normal, not from an average person's.</p>
+    </div>
+    <div class="devices"><img class="device" src="shots/today.png" alt="Today in light mode"><img class="device" src="shots/week.png" alt="What is unusual this week, weekly exercise and workouts"></div>
+  </section>
+
+  <section class="feat flip">
+    <div class="text">
+      <h2>Every number has a history.</h2>
+      <p>Steps, sleep stages, heart rate, HRV, blood oxygen, weight and more. Tap a tile for 7, 30 or 90 days, with your usual range shaded behind it.</p>
+      <p>It works with any brand that writes to Health Connect, and only shows what your devices record.</p>
+    </div>
+    <div class="devices"><img class="device" src="shots/trends.png" alt="The Trends page with a tile for each metric"><img class="device" src="shots/steps-dark.png" alt="A 30-day chart of steps"></div>
+  </section>
+
+  <section class="feat">
+    <div class="text wide">
+      <h2>It tells you if it stops.</h2>
+      <p>A light in the app, a notification and an optional home screen widget, each with the reason in plain words and one button that fixes it.</p>
+      <div class="lights">
+        <div><span class="light green"></span><b>Green</b> Connected and synced</div>
+        <div><span class="light amber"></span><b>Amber</b> Late, or something is in the way</div>
+        <div><span class="light red"></span><b>Red</b> Stopped, for example signed out</div>
+      </div>
+    </div>
+  </section>
+
+  <h2 id="specs">Specs</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Version</th><td>2.0.0</td></tr>
+    <tr><th>Size</th><td>17 MB</td></tr>
+    <tr><th>Requires</th><td>Android 9 or newer with Health Connect (built in from Android 14, a free Play Store app before that)</td></tr>
+    <tr><th>Works with</th><td>Anything that writes to Health Connect: Fitbit, Samsung Health, Mi Fitness, Huawei Health, Garmin, Oura and more</td></tr>
+    <tr><th>Account</th><td>Any free Google account. <a href="setup-advanced.html">Phones without Google sign-in</a> have another route</td></tr>
+    <tr><th>Google access</th><td>Only the one spreadsheet it creates, nothing else in your Drive</td></tr>
+    <tr><th>Price</th><td>Free</td></tr>
+  </table></div>
+
+  <h2>Questions people ask first</h2>
+  <details><summary>Does my data go to your server?</summary>No. There is no server. The app on your phone writes your data straight into one spreadsheet in your own Google Drive. It can only see that one file, nothing else in your Drive. Nobody else is involved. <a href="privacy.html">More on privacy</a>.</details>
+  <details><summary>Why is it not on the Play Store?</summary>Apps that read health data need a long review to be listed. Until then you install it from GitHub, which takes one extra tap ("allow installs from this source"). The setup guide shows how.</details>
+  <details><summary>Will it fill my Google Drive?</summary>No. A year of data from a watch worn all day is around 2 million spreadsheet cells, about a fifth of what one Google Sheet can hold, and old heart-rate data is rolled up to save space.</details>
+  <details><summary>Which watches and apps work?</summary>Any brand that saves data to Health Connect. The app shows only the kinds of data your devices record, and its <b>Sync</b> page lists which apps sent data and how recent it is.</details>
+  <details><summary>Does it work without a watch?</summary>Yes. Your phone counts steps on its own, and anything you log by hand in a health app (weight, water, sleep) is copied too.</details>
+
+  <section class="cta">
+    <img src="icon.svg" alt="">
+    <h2>Ask better questions about your own health.</h2>
+    <a class="btn" href="https://github.com/yaqzans/health-export/releases/latest/download/HealthExportSync.apk">Download for Android</a>
+  </section>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

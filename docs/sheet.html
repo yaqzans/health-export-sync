@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your sheet, tab by tab: Health Export Sync</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a href="setup.html">Setup</a>
+    <a class="on" href="sheet.html">Your sheet</a>
+    <a href="ai.html">Use with AI</a>
+    <a href="help.html">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main class="narrow">
+  <h1>Your sheet, tab by tab</h1>
+  <p class="lead">The sheet is two things at once: a store of every raw record, and a set of summary tabs that are rebuilt after each sync. The app makes it in your Google Drive when you sign in, under the name <b>Health Export Sync</b>. You only ever type into two tabs: <b>My_Notes</b> and <b>Events</b>.</p>
+  <p class="sample-tag">All numbers on this page are made up, to show the layout.</p>
+
+  <h2 id="start">START_HERE_for_AI</h2>
+  <p>A plain-language brief: what period the data covers, any warnings, and what looks unusual this week compared with your last 90 days. It also explains to an AI how to read the other tabs. Read it yourself too: it's the quickest summary of how you're doing.</p>
+  <div class="window"><div class="bar"><i></i><i></i><i></i> START_HERE_for_AI</div><div class="body" style="font-family:ui-monospace,Consolas,monospace;font-size:12px">
+    QUICK BRIEF (auto-generated)<br>
+    Data covers 2026-01-04 to 2026-12-20. 30 of the last 30 days have data.<br>
+    Unusual this week (last 7 days vs the 90 days before):<br>
+    &nbsp;&nbsp;- Sleep: 6.1 h/night vs usual 7.2, lower than your normal (-15%).<br>
+    &nbsp;&nbsp;- Steps: 11,240 vs usual 8,300, higher than your normal (+35%).
+  </div></div>
+
+  <h2 id="packet">LLM_Packet</h2>
+  <p>Everything an AI assistant needs, packed into one cell (A1): your notes, the brief, your current numbers, recent weeks and days, workouts and patterns. Click A1, copy, paste into a chat. See <a href="ai.html">Use with AI</a>.</p>
+
+  <h2 id="current">Current_State</h2>
+  <p>One row per measurement: your last full day, averages over 7, 30, 90 and 365 days, your normal range (the middle 80% of your last 90 days, so it's <i>your</i> normal, not a population average) and whether this week is unusual.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Metric</th><th>Last_Full_Day</th><th>Avg_7d</th><th>Avg_30d</th><th>Your_Normal_Range</th><th>Status_This_Week</th></tr>
+    <tr><td>Steps</td><td class="num">9,804</td><td class="num">11,240</td><td class="num">8,710</td><td>6,100 to 11,900</td><td>UNUSUAL: higher</td></tr>
+    <tr><td>Asleep (h)</td><td class="num">5.9</td><td class="num">6.1</td><td class="num">7.0</td><td>6.3 to 7.9</td><td>UNUSUAL: lower</td></tr>
+    <tr><td>Resting HR (bpm)</td><td class="num">57</td><td class="num">58</td><td class="num">57</td><td>54 to 60</td><td>normal</td></tr>
+    <tr><td>HRV (ms)</td><td class="num">49</td><td class="num">51</td><td class="num">52</td><td>44 to 61</td><td>normal</td></tr>
+  </table></div>
+
+  <h2 id="weekly">Weekly_Summary</h2>
+  <p>One row per week (weeks start on Monday), newest first: average steps, sleep, bedtime and how much it varies, resting heart rate, HRV, weight, workouts and minutes of exercise. Trends live here.</p>
+
+  <h2 id="daily">Daily_Summary</h2>
+  <p>One row per day, newest first. Today is marked <i>partial</i> until the day ends. A blank cell means no data, not zero. Sleep is counted on the day you woke up.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Date</th><th>Steps</th><th>Distance_km</th><th>Asleep_hrs</th><th>Bedtime</th><th>DeepSleep_min</th><th>RestingHR_bpm</th><th>AvgHR_bpm</th><th>HRV_ms</th><th>Workouts</th></tr>
+    <tr><td>2026-12-20</td><td class="num">9,804</td><td class="num">7.1</td><td class="num">5.9</td><td>00:41</td><td class="num">71</td><td class="num">57</td><td class="num">74</td><td class="num">49</td><td>Run 34m</td></tr>
+    <tr><td>2026-12-19</td><td class="num">12,377</td><td class="num">9.0</td><td class="num">6.4</td><td>00:12</td><td class="num">83</td><td class="num">58</td><td class="num">77</td><td class="num">53</td><td>Strength 48m</td></tr>
+    <tr><td>2026-12-18</td><td class="num">7,215</td><td class="num">5.2</td><td class="num">7.6</td><td>23:20</td><td class="num">95</td><td class="num">56</td><td class="num">71</td><td class="num">58</td><td></td></tr>
+  </table></div>
+  <p>The full tab has more columns: active and total calories, exercise minutes, wake time, sleep efficiency, REM and awake minutes, lowest and highest heart rate, blood oxygen, weight, body fat, food calories, water, how many hours the watch was worn, your events, and quality flags. Columns your devices never record stay empty.</p>
+
+  <h2 id="workouts">Workouts</h2>
+  <p>One row per workout, with duplicates from different apps merged. Heart rate during the workout is filled in from your heart-rate data.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Date</th><th>Start</th><th>Type</th><th>Duration_min</th><th>Avg_HR_bpm</th><th>Max_HR_bpm</th><th>Distance_km</th></tr>
+    <tr><td>2026-12-20</td><td>07:05</td><td>Running</td><td class="num">34</td><td class="num">151</td><td class="num">174</td><td class="num">5.6</td></tr>
+    <tr><td>2026-12-19</td><td>18:30</td><td>Strength training</td><td class="num">48</td><td class="num">118</td><td class="num">152</td><td></td></tr>
+  </table></div>
+
+  <h2 id="insights">Insights</h2>
+  <p>Patterns in your own data: for example whether more sleep goes with a lower resting heart rate the next day, how your weekdays differ, and your records and streaks. These are correlations, not causes.</p>
+
+  <h2 id="health">Data_Health</h2>
+  <p>The sheet checking itself: which apps sent data and when, how many rows each tab has, when the last sync arrived, and how full the sheet is (Google allows 10 million cells per sheet). If the phone stops sending data, a warning shows here and at the top of START_HERE_for_AI. The app's status light also turns amber or red.</p>
+
+  <h2 id="notes">My_Notes and Events (you fill these in)</h2>
+  <p><b>My_Notes</b> has one row per fact about you: age, sex, height, main goal, step goal, sleep goal, target weight, conditions, medication, supplements, device, routine, diet, caffeine and alcohol, recent tests, and what you want help with. The app never overwrites what you type.</p>
+  <p><b>Events</b> is a diary of things that explain odd days: illness, travel, fasting, a new medication, an injury, not wearing the watch. Each row has a start date, an optional end date, a type and a description. Events show up next to those days in the summaries, so an AI can tell why a week looks strange.</p>
+
+  <h2 id="raw">The raw tabs</h2>
+  <p><b>Activity</b>, <b>Sleep</b>, <b>Vitals</b>, <b>BodyMeasurements</b>, <b>Nutrition</b> and <b>CycleTracking</b> hold every record, one per row, with the same 9 columns: ID, Date, StartTime, EndTime, Metric, Value, Unit, Details, Source. Don't edit them: the summaries are built from them.</p>
+  <div class="note"><b>Edited or deleted something by mistake?</b> No harm done. Apart from My_Notes and Events, the app owns every tab. On the next sync it writes back any rows or tabs that were changed or deleted.</div>
+  <ul>
+    <li>Heart rate is stored as 10-minute blocks (average, with min, max and sample count in Details), not one row per beat.</li>
+    <li>Steps, distance and calories are stored per hour.</li>
+    <li>If the same record arrives twice, it's stored once. If it changes later (say your watch adds sleep stages after the first sync), the row is updated.</li>
+    <li>Source tells you which app the data came from.</li>
+  </ul>
+
+  <h2 id="menu">The Health Sync menu (setup-code route only)</h2>
+  <p>If you signed in with Google, your sheet has no script and no menu, and you can skip this. The menu only exists if you used the <a href="setup-advanced.html">setup without Google sign-in</a>, where a script lives in your sheet.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Menu item</th><th>What it does</th></tr>
+    <tr><td>Connect your phone</td><td>Shows your setup code (and can email it to you).</td></tr>
+    <tr><td>Rebuild everything now</td><td>Rebuilds all summary tabs from the raw data.</td></tr>
+    <tr><td>Email me the brief now</td><td>Sends you the plain-language brief straight away.</td></tr>
+    <tr><td>Set up daily automation</td><td>Daily refresh around 5 am, an email if syncing stops, a Monday brief.</td></tr>
+    <tr><td>Compact old heart-rate data now</td><td>Rolls heart rate older than 45 days up to one row per day to save space. Done automatically once the Vitals tab passes 50,000 rows.</td></tr>
+    <tr><td>Import history (optional, advanced)</td><td>Adds rows from a tab named <code>health_history_import</code> that has the same columns as the raw tabs, plus a Category column.</td></tr>
+    <tr><td>Reset connection (new setup code)</td><td>Makes a new setup code. The phone stops syncing until you paste the new one.</td></tr>
+  </table></div>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

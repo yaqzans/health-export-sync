@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help and troubleshooting: Health Export Sync</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a href="setup.html">Setup</a>
+    <a href="sheet.html">Your sheet</a>
+    <a href="ai.html">Use with AI</a>
+    <a class="on" href="help.html">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main class="narrow">
+  <h1>Help</h1>
+  <p class="lead">Find the message you see, or the problem you have. If none fits, <a data-link="issues" href="#">open an issue on GitHub</a>. Include the message next to the status light (never a setup code).</p>
+
+  <h2 id="status">The status light</h2>
+
+  <details><summary>What do the colours mean?</summary>
+    <ul>
+      <li><span class="light green"></span><b>Green</b>: all good. It says when it last synced, when the next sync is, and which Google account it uses.</li>
+      <li><span class="light amber"></span><b>Amber</b>: still working, but something is in the way, for example the sync is late or the phone is offline. Most amber messages clear up by themselves.</li>
+      <li><span class="light red"></span><b>Red</b>: syncing has stopped until you do something. Tap the button under the message.</li>
+      <li><span class="light grey"></span><b>Grey</b>: not set up yet. Follow the <a href="setup.html">setup guide</a>.</li>
+    </ul>
+    The home screen widget and the notification show the same light.</details>
+
+  <details><summary>"Health Connect asked to slow down" (amber)</summary>
+    Health Connect only lets an app read so much at a time. The app waits and tries again by itself in about 15 minutes. You don't need to do anything. It happens most during the first sync, or while copying a year of history.</details>
+
+  <details><summary>"Can't reach Google right now" (amber)</summary>
+    The phone is offline, or Google could not be reached. It retries by itself once the phone is online. You can also tap <b>Try now</b>.</details>
+
+  <details><summary>"Sync is late" or "Battery setting may stop syncing" (amber)</summary>
+    The phone is holding the app back to save battery. Tap the button under the message (<b>Fix battery setting</b>) and choose <b>Unrestricted</b>. Then see <a href="#stopped">It worked, then stopped syncing</a>.</details>
+
+  <details><summary>"Can't sync in the background" (amber)</summary>
+    Health Connect does not let the app read while it is closed. Tap <b>Allow background access</b> and switch on <b>Access data in the background</b>. Without it, the app only syncs while it is open.</details>
+
+  <details><summary>"Automatic sync is off" (amber)</summary>
+    Nothing syncs unless you tap <b>Sync now</b>. Tap <b>Turn it on</b>.</details>
+
+  <details><summary>"Signed out of Google" (red)</summary>
+    Google wants you to sign in again. This happens after a password change, or if you removed the app's access in your Google account. Tap <b>Sign in again</b> and pick the same account. Your sheet and your data are still there, and syncing carries on where it stopped.</details>
+
+  <details><summary>"Your sheet can't be opened" (red)</summary>
+    The sheet was probably deleted or moved to the bin in Google Drive. If it is in the bin, you can restore it from there and then tap <b>Sync now</b>. Otherwise tap <b>Make a new sheet</b>: the app makes a fresh sheet and fills it again. Your health data is still on the phone in Health Connect. For data older than 30 days, also tap <b>Copy up to a year of history</b>.</details>
+
+  <details><summary>"Your sheet is full" (red)</summary>
+    A Google sheet holds at most 10 million cells. Old heart-rate detail is already rolled up to save space, so this is rare. Tap <b>Start a new sheet</b>. The old sheet stays in your Drive.</details>
+
+  <details><summary>"No permission to read health data" or "Health Connect is missing" (red)</summary>
+    Health Connect access for this app was turned off, or Health Connect was removed. Tap the button under the message (<b>Allow access</b> or <b>Open Play Store</b>) and allow everything again, as in <a href="setup.html#step3">setup step 3</a>.</details>
+
+  <details><summary>"Sync keeps failing" or "Sync stopped" (red)</summary>
+    The message shows the last error. Tap <b>Try now</b> or <b>Fix background settings</b>. If it stays red, open an issue on GitHub with the message and your phone model.</details>
+
+  <h2>Other messages in the app</h2>
+
+  <details><summary>"Only the last 30 days can be read"</summary>
+    Health Connect only lets apps read older data if you allow it. Tap <b>Allow past data</b> and switch on <b>Access past data</b>, then tap <b>Copy up to a year of history</b>.</details>
+
+  <details><summary>"This phone has no Google sign-in"</summary>
+    See <a href="#no-google">Phones without Google sign-in</a> below.</details>
+
+  <h2>Common problems</h2>
+
+  <details id="stopped"><summary>It worked, then stopped syncing on its own</summary>
+    <ol class="tight">
+      <li>Open the app and read the message next to the status light. Tap its button if there is one.</li>
+      <li>Battery settings are the usual cause. Tap <b>Let it run in the background (recommended)</b> again (some phones reset it after updates). Then tap <b>Sync stops sometimes? Tips for</b> your brand and follow the steps. <a href="https://dontkillmyapp.com">dontkillmyapp.com</a> has pictures for most phones.</li>
+      <li>Check that your watch app still writes to Health Connect. The app's <b>Sync</b> page lists which apps sent data and how recent it is.</li>
+      <li>Tap <b>Sync now</b>. It catches up on everything it missed.</li>
+    </ol></details>
+
+  <details><summary>Some numbers are missing (sleep score, readiness, stress...)</summary>
+    Some brands keep their own scores and never write them to Health Connect, so no app can read them. Health Export Sync copies everything that is in Health Connect. The app and the sheet only show the kinds of data your devices record.</details>
+
+  <details id="editing"><summary>Can I edit the sheet by hand?</summary>
+    Yes, in two tabs: <b>My_Notes</b> and <b>Events</b>. The app keeps what you type there. Everything else belongs to the app. If you delete or change rows or tabs there, the app writes them back on the next sync. Your own additions are safe in two places: a new tab with its own name, or extra columns to the right of the app's columns. Formulas and charts that point at the app's tabs keep working.</details>
+
+  <details><summary>Days look shifted, or sleep lands on the wrong day</summary>
+    The app sets the sheet's time zone to your phone's. If you travel, sync once from the new place. You can also check <b>File &gt; Settings &gt; Time zone</b> in the sheet.</details>
+
+  <details><summary>Android won't install the app</summary>
+    Allow installs from the app you downloaded it with (usually Chrome or Files): when Android says it's blocked, tap <b>Settings</b> and turn on <b>Allow from this source</b>. If it says the app conflicts with an existing one, uninstall the old copy first (you will need to allow health data again).</details>
+
+  <details><summary>I want to use a different Google account or a new sheet</summary>
+    In the app, open <b>Sync</b>, then <b>Advanced</b>, tap <b>Disconnect</b>, and sign in with the other account. To start fresh with the same account, open <b>Advanced</b>, tap <b>Disconnect (keeps the sheet in your Drive)</b>, then <b>Sign in with Google</b> again. Use <b>Copy up to a year of history</b> to fill in older data.</details>
+
+  <details><summary>How do I stop it completely?</summary>
+    Turn off <b>Automatic sync</b> in the app, or open <b>Advanced</b> and tap <b>Disconnect</b>, or uninstall the app. You can also remove its access in your Google account under <b>Security &gt; Third-party apps</b>. Your sheet stays in your Drive, yours to keep or delete.</details>
+
+  <h2 id="no-google">Phones without Google sign-in</h2>
+  <p>Some phones have no Google Play services, so <b>Sign in with Google</b> can't work. On those, the app says <i>This phone has no Google sign-in</i>. There is an older route that works without it: you paste a script into your own Google Sheet (on a computer), then paste its setup code into the app under <b>Advanced</b>. See <a href="setup-advanced.html">Setup without Google sign-in</a>.</p>
+
+  <h2 id="setup-code">Messages on the setup-code route</h2>
+  <p>These only appear if you connected with a setup code instead of signing in with Google.</p>
+
+  <details><summary>"Not set up yet: open your sheet and click Health Sync &gt; Connect your phone."</summary>
+    The sheet doesn't have a setup code yet, or the script was replaced. Open the sheet, click <b>Health Sync &gt; Connect your phone</b>, and paste the code into the app under <b>Advanced</b>.</details>
+
+  <details><summary>"Unauthorized: the setup code does not match this sheet."</summary>
+    The code in the app is old or belongs to another sheet. This happens after <b>Reset connection</b>. Get the current code from <b>Health Sync &gt; Connect your phone</b> and paste it again.</details>
+
+  <details><summary>"Could not reach your sheet (HTTP 401/403/404)" or "Unexpected response from Google Sheet script"</summary>
+    The phone can't reach the script. Usually one of these:
+    <ul>
+      <li><b>Who has access</b> is not set to <b>Anyone</b>. Fix it in <b>Deploy &gt; Manage deployments</b>, pencil icon, then deploy a <b>New version</b>.</li>
+      <li>You made a <i>New deployment</i>, which has a new address. Run <b>Connect your phone</b> again and paste the new code.</li>
+      <li>You used a test address that ends in <code>/dev</code>. The app needs the one ending in <code>/exec</code>.</li>
+    </ul></details>
+
+  <details><summary>The "Health Sync" menu doesn't appear in the sheet</summary>
+    Reload the sheet tab and wait 5 seconds. If it still doesn't show, open <b>Extensions &gt; Apps Script</b> and check the script was saved.</details>
+
+  <details><summary>"Sheet is almost full"</summary>
+    In the sheet, click <b>Health Sync &gt; Compact old heart-rate data now</b>. That rolls old heart rate up to one row per day and frees most of the space.</details>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup without Google sign-in: Health Export Sync</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a class="on" href="setup.html">Setup</a>
+    <a href="sheet.html">Your sheet</a>
+    <a href="ai.html">Use with AI</a>
+    <a href="help.html">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main>
+  <h1>Setup without Google sign-in</h1>
+  <p class="lead">This is the advanced route. Use it only if your phone has no Google sign-in (no Google Play services), or if you want the sheet's own script, menu and emails.</p>
+  <div class="warn">Most people should use the <a href="setup.html">normal setup</a> instead: install the app, allow health data, sign in with Google. No script, no code to paste.</div>
+  <p>About 15 minutes. Part 1 is easier on a computer. Parts 2 and 3 are on your phone.</p>
+
+  <!-- PART 1 -->
+  <section class="step" id="part1">
+    <div class="text">
+      <h2><span class="step-num">1</span>Make your sheet and its script</h2>
+
+      <h3>1a. Make the sheet</h3>
+      <div data-if-template>
+        <ol class="tight">
+          <li>Sign in to your Google account in your browser.</li>
+          <li>Open the <a data-link="template" href="#">template sheet</a> and click <b>Make a copy</b>. The copy already contains the script. Skip to 1b.</li>
+        </ol>
+      </div>
+      <div data-if-no-template>
+        <ol class="tight">
+          <li>Create a new sheet in <a href="https://sheets.google.com">Google Sheets</a>. Name it, for example <i>My Health Data</i>.</li>
+          <li>Click <b>Extensions &gt; Apps Script</b>. A code editor opens in a new tab.</li>
+          <li>Select everything in the editor (<kbd>Ctrl</kbd>+<kbd>A</kbd>) and delete it.</li>
+          <li>Open <a data-link="script" href="#">the script</a>, select all of it, copy it, and paste it into the editor.</li>
+          <li>Click the save icon (or <kbd>Ctrl</kbd>+<kbd>S</kbd>).</li>
+        </ol>
+      </div>
+
+      <h3>1b. Publish it once</h3>
+      <ol class="tight">
+        <li>In the Apps Script editor, click <b>Deploy</b>, then <b>New deployment</b>.</li>
+        <li>Next to <i>Select type</i>, click the gear icon and choose <b>Web app</b>.</li>
+        <li>Set <b>Execute as</b> to <b>Me</b>, and <b>Who has access</b> to <b>Anyone</b>.</li>
+        <li>Click <b>Deploy</b>, then <b>Authorize access</b>, and pick your account.</li>
+        <li>Google says <i>"Google hasn't verified this app"</i>. That is normal for a script in your own sheet. Click <b>Advanced</b>, then <b>Go to ... (unsafe)</b>, then <b>Allow</b>.</li>
+        <li>Google shows a <b>Web app URL</b> ending in <code>/exec</code>. Keep that tab open.</li>
+      </ol>
+      <div class="note"><b>Is "Anyone" safe?</b> It only means the app can reach the script without a Google sign-in. Every request needs your private setup code, and the sheet itself stays private.</div>
+
+      <h3>1c. Get your setup code</h3>
+      <ol class="tight">
+        <li>Go back to the sheet and reload it. After a few seconds a menu <b>Health Sync</b> appears.</li>
+        <li>Click <b>Health Sync &gt; Connect your phone</b> and allow it if Google asks.</li>
+        <li>A box shows your <b>setup code</b>. Click <b>Email it to me</b> so you can open it on your phone.</li>
+      </ol>
+      <p>If the box asks for your Web app URL, paste the <code>/exec</code> address from 1b and click <b>Save and show my setup code</b>.</p>
+      <div class="warn">Treat the setup code like a password. Anyone who has it can add data to your sheet. If it leaks, use <b>Health Sync &gt; Reset connection</b> to make a new one.</div>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="step" id="part2">
+    <div class="text">
+      <h2><span class="step-num">2</span>Install the app and allow health data</h2>
+      <ol class="tight">
+        <li>On your phone, tap <a data-link="apk" href="#"><b>Download the app</b></a> and install it. If Android blocks it, tap <b>Settings</b>, switch on <b>Allow from this source</b>, and tap <b>Install</b>.</li>
+        <li>Open the app and tap <b>Allow health data</b>. In Health Connect tap <b>Allow all</b>, then <b>Allow</b>.</li>
+        <li>On <b>Allow additional access</b>, switch on <b>Access past data</b> and <b>Access data in the background</b>, then tap <b>Allow</b>.</li>
+      </ol>
+      <p>These are the same as steps 1 to 4 of the <a href="setup.html">normal setup</a>, which has pictures.</p>
+    </div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="step" id="part3">
+    <div class="text">
+      <h2><span class="step-num">3</span>Paste the setup code</h2>
+      <ol class="tight">
+        <li>On your phone, open the email <i>Your Health Sync setup code</i> and copy the long code (press and hold, then <b>Copy</b>).</li>
+        <li>In the app, scroll down (on the <b>Sync</b> page if the app is already set up) and tap <b>Advanced</b>.</li>
+        <li>Under <b>Connect with a setup code instead</b>, paste the code into <b>Setup code</b> and tap <b>Connect with setup code</b>.</li>
+        <li>The status light turns green once the first sync is done.</li>
+        <li>Tap <b>Let it run in the background (recommended)</b> and allow it.</li>
+        <li>For older data, tap <b>Copy up to a year of history</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <h2>Recommended extras for this route</h2>
+  <ol class="tight">
+    <li><b>Daily refresh and alerts.</b> In the sheet, click <b>Health Sync &gt; Set up daily automation</b>. The sheet then refreshes every morning, emails you if syncing stops for 2 days, and sends a short brief on Mondays.</li>
+    <li><b>Keep the sheet private.</b> Click <b>Share</b> and check that <b>General access</b> says <b>Restricted</b>. The app does not need the sheet to be shared.</li>
+  </ol>
+
+  <h2>Updating the script later</h2>
+  <p>Paste the new script into the Apps Script editor and save. Then click <b>Deploy &gt; Manage deployments</b>, the pencil icon, set <b>Version</b> to <b>New version</b>, and click <b>Deploy</b>. Don't use <i>New deployment</i> for updates: that makes a new address, and you would have to paste a new setup code.</p>
+
+  <p>Problems with this route? See <a href="help.html#setup-code">Help: setup-code route</a>.</p>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>

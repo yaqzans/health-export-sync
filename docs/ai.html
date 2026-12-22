@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use it with AI: Health Export Sync</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <a class="brand" href="index.html"><img src="icon.svg" alt="">Health Export Sync</a>
+  <nav class="nav">
+    <a href="setup.html">Setup</a>
+    <a href="sheet.html">Your sheet</a>
+    <a class="on" href="ai.html">Use with AI</a>
+    <a href="help.html">Help</a>
+    <a href="privacy.html">Privacy</a>
+    <a data-link="repo" href="#">GitHub</a>
+  </nav>
+</div></header>
+
+<main class="narrow">
+  <h1>Talk to an AI about your health data</h1>
+  <p class="lead">A whole year of raw records is too much for any chat. So the sheet keeps a short, pre-digested version that an AI can read in one go.</p>
+
+  <h2>The easy way: copy one cell</h2>
+  <ol class="tight">
+    <li>Open your sheet and go to the <b>LLM_Packet</b> tab.</li>
+    <li>Click cell <b>A1</b> and copy it (<kbd>Ctrl</kbd>+<kbd>C</kbd>).</li>
+    <li>Paste it into Gemini, ChatGPT, Claude or any other assistant, then ask your question.</li>
+  </ol>
+  <p>The packet holds your notes, the brief, your current numbers and normal ranges, recent weeks and days, workouts, patterns and events, plus instructions telling the AI how to read them. It is kept under 48,000 characters so it fits in one cell and one message.</p>
+
+  <h2>Or let it read the sheet itself</h2>
+  <p>If your assistant can connect to Google Drive, connect it and give it the link to your sheet. Ask it to read the <b>START_HERE_for_AI</b> tab first. The sheet can stay private, because the assistant opens it as you. Which assistants can do this, and on which plan, changes often, so check yours. Copying the cell above works everywhere.</p>
+  <div class="warn">Avoid switching the sheet to "Anyone with the link". Then anybody who gets that link can read your health data.</div>
+
+  <h3>With Gemini</h3>
+  <p>In Gemini, click <b>+</b>, choose <b>Drive</b>, and pick your sheet. Then ask it to start with the <b>START_HERE_for_AI</b> tab. It can then look at <b>Daily_Summary</b>, <b>Weekly_Summary</b>, <b>Current_State</b> or <b>Workouts</b> for details.</p>
+
+  <h2>Questions that work well</h2>
+  <ul>
+    <li>"How has my sleep changed over the last month, and what might explain it?"</li>
+    <li>"Which of my habits seem to go with a lower resting heart rate?"</li>
+    <li>"Compare this week with my usual. Anything I should pay attention to?"</li>
+    <li>"I'm aiming for 8,000 steps a day. How consistent have I been, and on which weekdays do I fall short?"</li>
+  </ul>
+  <div class="note">Fill in <b>My_Notes</b> (age, goals, conditions, medication) and log unusual days in <b>Events</b>. That context makes the answers far better.</div>
+
+  <h2>Advanced: a read-only link</h2>
+  <p>This only works if you used the <a href="setup-advanced.html">setup without Google sign-in</a>, because it needs the script in your sheet. Some AI tools can open web links. You can turn on a read-only address that returns the LLM_Packet as plain text:</p>
+  <ol class="tight">
+    <li>In the Apps Script editor, find <code>const READ_TOKEN = "";</code> near the top and put a long random password between the quotes (at least 20 characters).</li>
+    <li>Save, then deploy a new version (<b>Deploy &gt; Manage deployments</b>, pencil, <b>New version</b>, <b>Deploy</b>).</li>
+    <li>The link is your Web app URL followed by <code>?key=</code> and that password.</li>
+  </ol>
+  <div class="warn">Anyone with that full link can read your health summary, including what you wrote in My_Notes. Only use it with tools you trust, and set it back to <code>""</code> to switch it off.</div>
+
+  <h2>A word of caution</h2>
+  <p>Watch data is a useful signal, not a medical measurement, and AI assistants can be wrong. Use what they say as a starting point for a conversation with a doctor, not as a diagnosis.</p>
+</main>
+
+<footer><div class="inner">
+  <span>Health Export Sync is free and its code is public. Not a medical device.</span>
+  <span><a data-link="repo" href="#">Source code</a> &middot; <a data-link="issues" href="#">Report a problem</a> &middot; <a href="privacy.html">Privacy</a></span>
+</div></footer>
+<script src="site.js"></script>
+</body>
+</html>
