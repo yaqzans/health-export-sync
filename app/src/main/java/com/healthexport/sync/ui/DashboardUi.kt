@@ -14,6 +14,7 @@ import androidx.compose.material.icons.automirrored.rounded.TrendingDown
 import androidx.compose.material.icons.automirrored.rounded.TrendingUp
 import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FitnessCenter
 import androidx.compose.material.icons.rounded.Insights
@@ -143,7 +144,7 @@ fun EmptyData() {
 /* ============================== TODAY ============================== */
 
 @Composable
-fun TodayTab(model: DashboardModel, today: LocalDate = LocalDate.now()) {
+fun TodayTab(model: DashboardModel, today: LocalDate = LocalDate.now(), onCopyForAi: (String) -> Unit = {}) {
     var open by remember { mutableStateOf<String?>(null) }
     val onOpen = { m: MetricCard -> open = m.label }
     if (model.isEmpty) return EmptyData()
@@ -151,6 +152,7 @@ fun TodayTab(model: DashboardModel, today: LocalDate = LocalDate.now()) {
     ActivityPanel(model, today, onOpen)
     model.night?.let { SleepPanel(it, model, today, onOpen) }
     HeartPanel(model, today, onOpen)
+    if (model.aiText.isNotBlank()) AiPanel { onCopyForAi(model.aiText) }
     WeekPanel(model, onOpen)
     model.exerciseWeekMin?.let { ExercisePanel(it) }
     if (model.workouts.isNotEmpty()) WorkoutsPanel(model.workouts, today)
@@ -335,6 +337,22 @@ private fun PatternsPanel(patterns: List<String>) {
             }
         }
         Text("These things tend to happen together. That does not mean one causes the other.", style = MaterialTheme.typography.bodySmall, color = muted)
+    }
+}
+
+@Composable
+private fun AiPanel(onCopy: () -> Unit) {
+    SectionTitle("Use it with an AI")
+    Panel {
+        Text(
+            "Copies a summary of your data and your notes. Paste it into ChatGPT, Gemini, Claude or any other AI, then ask what you like.",
+            style = MaterialTheme.typography.bodyMedium, color = muted
+        )
+        Button(onClick = onCopy, modifier = Modifier.fillMaxWidth()) {
+            Icon(Icons.Rounded.ContentCopy, null, Modifier.size(18.dp))
+            Spacer(Modifier.width(8.dp))
+            Text("Copy for AI")
+        }
     }
 }
 

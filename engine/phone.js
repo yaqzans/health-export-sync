@@ -239,6 +239,7 @@ function hesDashboard() {
     insights: read("Insights"),
     dataHealth: read("Data_Health"),
     startHere: read("START_HERE_for_AI"),
+    packet: read("LLM_Packet", 1), // the one cell people paste into an AI chat
   });
 }
 

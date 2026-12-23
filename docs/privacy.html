@@ -22,7 +22,7 @@
 
 <main class="narrow">
   <h1>Privacy</h1>
-  <p class="lead">Short version: your health data goes from your phone to your own Google account, and nowhere else. There is no server, no account with us, no analytics and no ads.</p>
+  <p class="lead">Short version: your health data goes from your phone to your own Google account, and nowhere else unless you share it yourself. There is no server, no account with us, no analytics and no ads.</p>
 
   <h2>Where your data goes</h2>
 <ol class="tight">
@@ -30,6 +30,9 @@
 <li>When you tap <b>Sign in with Google</b>, the app creates one spreadsheet in <b>your</b> Google Drive and writes your records into it over HTTPS, using Google's Sheets API. That's the end of the line.</li>
 </ol>
 <p>The project has no server of its own, so the developer never sees, stores or receives your data. Google stores your sheet like any other file in your Drive, under Google's own privacy terms.</p>
+
+<p>Once a day at most, when you open it, the app asks GitHub whether there is a newer version. It sends nothing about you or your health. Like any website, GitHub sees your internet address.</p>
+<p><b>Copy for AI</b> puts your summary on your phone's clipboard, and only when you tap it. Where you paste it is up to you, and that service then handles it under its own terms.</p>
 
 <h2>What the app can see in your Google account</h2>
 <p>It asks Google for two things only:</p>
@@ -55,7 +58,7 @@
     <tr><td>Health Connect read permissions</td><td>To read the data you choose to copy. Read only: the app never writes or deletes health data.</td></tr>
     <tr><td>Read in the background</td><td>So syncing works while you're not using the app.</td></tr>
     <tr><td>Read past data</td><td>So Full History can copy more than the last 30 days.</td></tr>
-    <tr><td>Internet</td><td>To send the data to your sheet.</td></tr>
+    <tr><td>Internet</td><td>To send the data to your sheet, and to check for a newer version.</td></tr>
     <tr><td>Notifications</td><td>To tell you if a sync fails.</td></tr>
     <tr><td>Ignore battery optimisation (you choose)</td><td>So the phone doesn't stop the automatic sync.</td></tr>
   </table></div>

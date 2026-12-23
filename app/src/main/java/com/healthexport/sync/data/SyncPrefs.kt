@@ -57,6 +57,14 @@ class SyncPrefs(context: Context) {
         set(value) = prefs.edit().putBoolean(KEY_NEEDS_FINALIZE, value).apply()
 
     /** Live progress text of a running sync, empty when idle. */
+    /** Newest released version seen on GitHub, and when the app last looked. */
+    var latestVersion: String
+        get() = prefs.getString(KEY_LATEST_VERSION, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_LATEST_VERSION, value).apply()
+    var updateCheckedMs: Long
+        get() = prefs.getLong(KEY_UPDATE_CHECKED, 0L)
+        set(value) = prefs.edit().putLong(KEY_UPDATE_CHECKED, value).apply()
+
     var syncProgress: String
         get() = prefs.getString(KEY_SYNC_PROGRESS, "") ?: ""
         set(value) = prefs.edit().putString(KEY_SYNC_PROGRESS, value).apply()
@@ -192,6 +200,8 @@ class SyncPrefs(context: Context) {
         private const val KEY_FULL_HISTORY_CURSOR_MS = "full_history_cursor_ms"
         private const val KEY_NEEDS_FINALIZE = "needs_finalize"
         const val KEY_SYNC_PROGRESS = "sync_progress"
+        private const val KEY_LATEST_VERSION = "latest_version"
+        private const val KEY_UPDATE_CHECKED = "update_checked_ms"
         private const val KEY_SETUP_CODE = "setup_code"
         private const val KEY_SHEET_CONNECTED = "sheet_connected"
     }

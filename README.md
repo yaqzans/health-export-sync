@@ -42,7 +42,8 @@ That is all. The app makes the sheet, formats it and keeps it synced. [Step by s
 
 ## Use it with an AI
 
-The **LLM_Packet** tab holds one cell with everything an AI needs. You can copy it into any chat and ask what you like. Or connect your assistant
+Tap **Copy for AI** in the app, paste it into any chat and ask what you like. On a computer, the same text is in the one cell of the
+sheet's **LLM_Packet** tab. Or connect your assistant
 to Google Drive and give it the link to the sheet. [More on this](https://yaqzans.github.io/health-export/ai.html).
 
 ## What it does
@@ -51,6 +52,7 @@ to Google Drive and give it the link to the sheet. [More on this](https://yaqzan
 - **Works with any brand** that writes to Health Connect: Fitbit, Samsung Health, Mi Fitness, Huawei Health, Garmin,
   Oura and more. It only shows what your devices record.
 - **Shows your numbers** in the app: today, trends with 7, 30 and 90 day charts, and what is unusual for you.
+- **Tells you when there is an update.**
 - **Tells you if it stops**, with the reason in plain words and one button to fix it.
 - **Keeps one sheet.** Reinstall or change phones, sign in with the same account, and it carries on where it left off.
 - **Leaves your edits alone.** Add tabs, notes or columns. If something of the app's gets deleted, it puts it back.

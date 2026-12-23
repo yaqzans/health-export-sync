@@ -91,7 +91,9 @@ data class DashboardModel(
     val night: Night? = null,
     /** Logged exercise over the last 7 full days; null when no app logs exercise. */
     val exerciseWeekMin: Double? = null,
-    val patterns: List<String> = emptyList()
+    val patterns: List<String> = emptyList(),
+    /** The sheet's LLM_Packet cell: everything an AI needs, as text. Blank until the first sync after an update. */
+    val aiText: String = ""
 ) {
     fun metric(label: String) = metrics.firstOrNull { it.label == label }
     val today get() = metrics.filter { it.today.isNotBlank() }
@@ -216,7 +218,8 @@ data class DashboardModel(
                 night = night(daily),
                 exerciseWeekMin = metrics.firstOrNull { it.label == "Logged exercise" }?.points
                     ?.filter { it.date < today && it.date >= today.minusDays(7) }?.sumOf { it.value },
-                patterns = patterns(o.optJSONArray("startHere"))
+                patterns = patterns(o.optJSONArray("startHere")),
+                aiText = o.optJSONArray("packet")?.optJSONArray(0)?.optString(0).orEmpty()
             )
         }
 

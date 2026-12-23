@@ -2,6 +2,9 @@ package com.healthexport.sync
 
 import android.Manifest
 import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
 import android.content.Intent
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -10,6 +13,8 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.PersistableBundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
@@ -55,6 +60,7 @@ import com.healthexport.sync.status.SyncStatus
 import com.healthexport.sync.worker.SyncNotifier
 import com.healthexport.sync.worker.SyncScheduler
 import com.healthexport.sync.ui.*
+import com.healthexport.sync.update.UpdateCheck
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -113,6 +119,7 @@ fun HealthExportScreen() {
     var busy by remember { mutableStateOf(false) }
     var banner by remember { mutableStateOf<String?>(null) }
     var showAdvanced by remember { mutableStateOf(false) }
+    var latestVersion by remember { mutableStateOf(prefs.latestVersion) }
     var showGuide by remember { mutableStateOf(false) }
     var showLog by remember { mutableStateOf(false) }
     var pendingForceNew by remember { mutableStateOf(false) }
@@ -295,6 +302,10 @@ fun HealthExportScreen() {
             banner = null
         }
     }
+    LaunchedEffect(Unit) {
+        UpdateCheck.refresh(prefs)
+        latestVersion = prefs.latestVersion
+    }
     // "Synced 5 min ago" stays true while the screen is open
     LaunchedEffect(Unit) {
         while (true) {
@@ -317,6 +328,7 @@ fun HealthExportScreen() {
                 Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(horizontal = 4.dp))
             }
             if (busy) LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+            if (UpdateCheck.isNewer(latestVersion, BuildConfig.VERSION_NAME)) UpdatePanel(latestVersion) { openUrl(UpdateCheck.DOWNLOAD_URL) }
 
             if (needsSetup) {
                 Panel {
@@ -369,7 +381,10 @@ fun HealthExportScreen() {
                         if (googleAvailable) Button(onClick = { startSignIn() }, enabled = !busy, modifier = Modifier.fillMaxWidth()) { Text("Sign in with Google") }
                     }
                     data == null -> EmptyData()
-                    tab == Tab.TODAY -> TodayTab(data)
+                    tab == Tab.TODAY -> TodayTab(data, onCopyForAi = { text ->
+                        copyPrivately(context, text)
+                        Toast.makeText(context, "Copied. Now paste it into your AI chat.", Toast.LENGTH_LONG).show()
+                    })
                     else -> TrendsTab(data)
                 }
             }
@@ -491,6 +506,25 @@ fun HealthExportScreen() {
                     }
                 )
             }
+    }
+}
+
+/** Health data: ask Android not to show it in the clipboard preview. */
+private fun copyPrivately(context: Context, text: String) {
+    val clip = ClipData.newPlainText("Health data", text)
+    clip.description.extras = PersistableBundle().apply { putBoolean("android.content.extra.IS_SENSITIVE", true) }
+    context.getSystemService(ClipboardManager::class.java)?.setPrimaryClip(clip)
+}
+
+@Composable
+private fun UpdatePanel(version: String, onDownload: () -> Unit) {
+    Panel {
+        Text("Version $version is available", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(
+            "Download it and open the file to update. Your settings and your sheet stay as they are.",
+            style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Button(onClick = onDownload, modifier = Modifier.fillMaxWidth()) { Text("Download the update") }
     }
 }
 

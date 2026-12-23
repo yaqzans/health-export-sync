@@ -53,6 +53,8 @@ class EngineGoldenTest {
             assertTrue(plan.getJSONArray("updates").length() > 0)
             val dash = JSONObject(eng.call("hesDashboard"))
             assertTrue(dash.getJSONArray("daily").length() > 10)
+            // "Copy for AI" gives the very text that sits in the sheet's LLM_Packet cell
+            assertEquals(golden.getJSONObject("tabs").getJSONArray("LLM_Packet").getJSONArray(0).getString(0), dash.getJSONArray("packet").getJSONArray(0).getString(0))
             val state = eng.call("hesState")
             assertTrue(state.length > 1000)
         }
