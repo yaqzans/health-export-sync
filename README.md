@@ -68,4 +68,6 @@ Tests: `node tests/gas/run.js`, `node tests/gas/phone-test.js` and `gradle testD
 The summaries come from `google-apps-script/Code.gs`, which runs inside the app in a small JavaScript engine (QuickJS).
 Only the cells that changed are written to the sheet.
 
-Made by [yaqzans](https://github.com/yaqzans).
+## Licence
+
+[MIT](LICENSE). Made by [yaqzans](https://github.com/yaqzans).
