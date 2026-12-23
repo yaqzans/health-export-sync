@@ -195,7 +195,12 @@ fun HealthExportScreen() {
     suspend fun finishSignIn(r: GoogleAuth.Result.Token) {
         banner = "Setting up your sheet..."
         runCatching { GoogleSetup.connect(context, r.accessToken, r.email, forceNew = pendingForceNew) }
-            .onSuccess { afterConnected("Your sheet is ready in Google Drive. The first sync has started.") }
+            .onSuccess { reused ->
+                afterConnected(
+                    if (reused) "Found your sheet in Google Drive and carrying on with it. Syncing now."
+                    else "Your sheet is ready in Google Drive. The first sync has started."
+                )
+            }
             .onFailure { banner = "Could not set up the sheet: ${it.message}" }
         pendingForceNew = false
     }
@@ -217,6 +222,7 @@ fun HealthExportScreen() {
     }
 
     fun startSignIn(forceNew: Boolean = false) {
+        if (busy) return
         pendingForceNew = forceNew
         scope.launch {
             busy = true

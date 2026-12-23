@@ -21,8 +21,8 @@ android {
         applicationId = "com.healthexport.sync"
         minSdk = 26
         targetSdk = 35
-        versionCode = 3
-        versionName = "2.0.0"
+        versionCode = 4
+        versionName = "2.0.1"
     }
 
     signingConfigs {
@@ -75,6 +75,7 @@ android {
     }
 
     testOptions {
+        unitTests.isReturnDefaultValues = true // code under test may write to the Android log
         unitTests.all {
             it.systemProperty("repoRoot", rootDir.absolutePath)
             it.maxHeapSize = "2g"

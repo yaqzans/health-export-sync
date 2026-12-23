@@ -31,13 +31,7 @@ data class SheetMeta(val title: String, val timeZone: String, val tabs: List<Tab
 }
 
 /** Plain HTTPS calls to the Sheets and Drive APIs (no Google client library). */
-class SheetsApi(private val token: () -> String) {
-    private val client = OkHttpClient.Builder()
-        .connectTimeout(30, TimeUnit.SECONDS)
-        .readTimeout(120, TimeUnit.SECONDS)
-        .writeTimeout(120, TimeUnit.SECONDS)
-        .retryOnConnectionFailure(true)
-        .build()
+class SheetsApi(private val client: OkHttpClient = defaultClient(), private val token: () -> String) {
     private val json = "application/json; charset=utf-8".toMediaType()
 
     suspend fun createSpreadsheet(title: String, timeZone: String, firstTab: String): Pair<String, String> {
@@ -53,18 +47,19 @@ class SheetsApi(private val token: () -> String) {
         return id to res.optString("spreadsheetUrl", "https://docs.google.com/spreadsheets/d/$id/edit")
     }
 
-    /** The newest spreadsheet this app created in the user's Drive, if any (drive.file only sees the app's own). */
-    suspend fun findOwnSpreadsheet(): Pair<String, String>? {
+    /**
+     * Every spreadsheet this app created in the user's Drive, newest first. With drive.file, Google only lists the
+     * app's own files, so this does not depend on the private label (adding it can fail) or on the name.
+     */
+    suspend fun ownSpreadsheets(): List<String> {
         val url = "$DRIVE/files".toHttpUrl().newBuilder()
-            .addQueryParameter("q", "appProperties has { key='$APP_PROPERTY' and value='1' } and trashed=false")
+            .addQueryParameter("q", "mimeType='application/vnd.google-apps.spreadsheet' and trashed=false")
             .addQueryParameter("orderBy", "createdTime desc")
-            .addQueryParameter("fields", "files(id,name)")
-            .addQueryParameter("pageSize", "5")
+            .addQueryParameter("fields", "files(id)")
+            .addQueryParameter("pageSize", "20")
             .build().toString()
-        val files = call("GET", url, null).optJSONArray("files") ?: return null
-        if (files.length() == 0) return null
-        val f = files.getJSONObject(0)
-        return f.getString("id") to f.optString("name")
+        val files = call("GET", url, null).optJSONArray("files") ?: return emptyList()
+        return (0 until files.length()).map { files.getJSONObject(it).getString("id") }
     }
 
     suspend fun meta(id: String): SheetMeta {
@@ -199,6 +194,14 @@ class SheetsApi(private val token: () -> String) {
         private const val SHEETS = "https://sheets.googleapis.com/v4"
         private const val DRIVE = "https://www.googleapis.com/drive/v3"
         private const val MAX_TRIES = 5
+
+        private fun defaultClient() = OkHttpClient.Builder()
+            .connectTimeout(30, TimeUnit.SECONDS)
+            .readTimeout(120, TimeUnit.SECONDS)
+            .writeTimeout(120, TimeUnit.SECONDS)
+            .retryOnConnectionFailure(true)
+            .build()
+
         const val APP_PROPERTY = "healthExportSyncSheet"
 
         /** A1 notation for a whole tab: 'My tab' with quotes doubled. */
