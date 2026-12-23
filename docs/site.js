@@ -1,5 +1,5 @@
 // The only place that knows where things live. Change these two lines if the repo moves.
-var REPO = "yaqzans/health-export";
+var REPO = "yaqzans/health-export-sync";
 var TEMPLATE_SHEET_URL = ""; // "https://docs.google.com/spreadsheets/d/<id>/copy" once the template exists
 
 (function () {

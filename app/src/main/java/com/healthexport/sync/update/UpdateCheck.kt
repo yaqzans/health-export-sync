@@ -10,8 +10,8 @@ import java.util.concurrent.TimeUnit
 
 /** The app is not on the Play Store, so it looks on GitHub itself, at most once a day. It sends nothing about the user. */
 object UpdateCheck {
-    const val DOWNLOAD_URL = "https://github.com/yaqzans/health-export/releases/latest/download/HealthExportSync.apk"
-    private const val LATEST_URL = "https://api.github.com/repos/yaqzans/health-export/releases/latest"
+    const val DOWNLOAD_URL = "https://github.com/yaqzans/health-export-sync/releases/latest/download/HealthExportSync.apk"
+    private const val LATEST_URL = "https://api.github.com/repos/yaqzans/health-export-sync/releases/latest"
     private const val DAY_MS = 86_400_000L
 
     /** Quietly does nothing when offline or when GitHub does not answer. */

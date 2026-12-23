@@ -5,9 +5,9 @@
 <p align="center">Your Android health data in your own Google Sheet, kept up to date by itself,<br>
 so ChatGPT, Gemini, Claude or any other AI can read it.</p>
 
-<p align="center"><a href="https://github.com/yaqzans/health-export/releases/latest/download/HealthExportSync.apk"><b>Download the app (APK, 17 MB)</b></a><br>
+<p align="center"><a href="https://github.com/yaqzans/health-export-sync/releases/latest/download/HealthExportSync.apk"><b>Download the app (APK, 17 MB)</b></a><br>
 Android 9 or newer. The download starts straight away.<br>
-<a href="https://yaqzans.github.io/health-export/">See the website</a></p>
+<a href="https://yaqzans.github.io/health-export-sync/">See the website</a></p>
 
 <p align="center">
 <img src="docs/shots/today-dark.png" width="200" alt="Today: steps, sleep and heart rate">
@@ -34,17 +34,17 @@ own.
 
 ## Install
 
-1. Tap [Download the app](https://github.com/yaqzans/health-export/releases/latest/download/HealthExportSync.apk) on your phone and open the file. If Android asks, allow your browser to install apps.
+1. Tap [Download the app](https://github.com/yaqzans/health-export-sync/releases/latest/download/HealthExportSync.apk) on your phone and open the file. If Android asks, allow your browser to install apps.
 2. Tap **Allow health data** and switch everything on.
 3. Tap **Sign in with Google**. On Google's screen, tick the box about Google Drive files, then Continue.
 
-That is all. The app makes the sheet, formats it and keeps it synced. [Step by step, with pictures](https://yaqzans.github.io/health-export/setup.html).
+That is all. The app makes the sheet, formats it and keeps it synced. [Step by step, with pictures](https://yaqzans.github.io/health-export-sync/setup.html).
 
 ## Use it with an AI
 
 Tap **Copy for AI** in the app, paste it into any chat and ask what you like. On a computer, the same text is in the one cell of the
 sheet's **LLM_Packet** tab. Or connect your assistant
-to Google Drive and give it the link to the sheet. [More on this](https://yaqzans.github.io/health-export/ai.html).
+to Google Drive and give it the link to the sheet. [More on this](https://yaqzans.github.io/health-export-sync/ai.html).
 
 ## What it does
 
@@ -62,7 +62,7 @@ to Google Drive and give it the link to the sheet. [More on this](https://yaqzan
 
 There is no server, no ads and no analytics. Your data goes from your phone to your own Google Drive, and the app can
 only open the one spreadsheet it made. What you then share with an AI is up to you.
-[Full privacy page](https://yaqzans.github.io/health-export/privacy.html).
+[Full privacy page](https://yaqzans.github.io/health-export-sync/privacy.html).
 
 This is not a medical device. Watch data is a useful signal, not a diagnosis.
 
