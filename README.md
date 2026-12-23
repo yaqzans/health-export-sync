@@ -9,8 +9,6 @@ so ChatGPT, Gemini, Claude or any other AI can read it.</p>
 Android 9 or newer. The download starts straight away.<br>
 <a href="https://yaqzans.github.io/health-export/">See the website</a></p>
 
-<p align="center"><b>Early days:</b> Google sign-in is still in testing, so for now it only works for invited accounts.<br>It opens to everyone soon.</p>
-
 <p align="center">
 <img src="docs/shots/today-dark.png" width="200" alt="Today: steps, sleep and heart rate">
 <img src="docs/shots/week.png" width="200" alt="What is unusual this week, exercise and workouts">
