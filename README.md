@@ -55,6 +55,7 @@ to Google Drive and give it the link to the sheet. [More on this](https://yaqzan
 - **Tells you when there is an update.**
 - **Tells you if it stops**, with the reason in plain words and one button to fix it.
 - **Keeps one sheet.** Reinstall or change phones, sign in with the same account, and it carries on where it left off.
+- **Lets you pick who to trust.** When your watch and your phone disagree, you choose which app counts.
 - **Leaves your edits alone.** Add tabs, notes or columns. If something of the app's gets deleted, it puts it back.
 
 ## Privacy

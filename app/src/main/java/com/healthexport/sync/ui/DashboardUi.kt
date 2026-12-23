@@ -462,11 +462,17 @@ private fun normalRange(m: MetricCard): ClosedFloatingPointRange<Double>? {
 /* ============================== SOURCES (Sync tab) ============================== */
 
 @Composable
-fun SourcesPanel(model: DashboardModel) {
+fun SourcesPanel(model: DashboardModel, onTrust: ((String) -> Unit)? = null) {
     if (model.sources.isEmpty() && model.hints.isEmpty()) return
     SectionTitle("Where your data comes from")
     Panel {
-        model.sources.forEachIndexed { i, s ->
+        if (onTrust != null && model.sources.size > 1) {
+            TrustRow(model, onTrust)
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        }
+        var showOld by remember { mutableStateOf(false) }
+        val (old, active) = model.sources.partition { it.inactive }
+        (if (showOld || active.isEmpty()) active + old else active).forEachIndexed { i, s ->
             if (i > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
@@ -479,11 +485,53 @@ fun SourcesPanel(model: DashboardModel) {
                     1 -> "Yesterday"
                     else -> "$d days ago"
                 }
-                Text(fresh, style = MaterialTheme.typography.labelLarge, color = if ((s.daysSince ?: 0) >= 3) LocalHealthColors.current.warn else muted)
+                Text(fresh, style = MaterialTheme.typography.labelLarge, color = if ((s.daysSince ?: 0) >= 3 && !s.inactive) LocalHealthColors.current.warn else muted)
             }
         }
         model.hints.forEach { Text(it, style = MaterialTheme.typography.bodySmall, color = LocalHealthColors.current.warn) }
+        if (old.isNotEmpty() && active.isNotEmpty()) {
+            TextButton(onClick = { showOld = !showOld }) { Text(if (showOld) "Hide older sources" else "Show ${old.size} older sources") }
+        }
     }
+}
+
+/** Two apps often count the same steps differently. Only the user knows which one is their watch. */
+@Composable
+private fun TrustRow(model: DashboardModel, onTrust: (String) -> Unit) {
+    var choosing by remember { mutableStateOf(false) }
+    val now = model.trustFirst.joinToString(", then ") { t ->
+        model.sources.firstOrNull { it.pkg.equals(t, true) }?.label ?: DashboardModel.sourceLabel(t).replaceFirstChar { it.uppercase() }
+    }
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text("When apps disagree, trust", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+            Text(now.ifEmpty { "The one with the most data" }, style = MaterialTheme.typography.bodySmall, color = muted)
+        }
+        TextButton(onClick = { choosing = true }) { Text("Change") }
+    }
+    if (choosing) AlertDialog(
+        onDismissRequest = { choosing = false },
+        title = { Text("Which app should win?") },
+        text = {
+            Column(Modifier.verticalScroll(rememberScrollState())) {
+                Text(
+                    "If two apps record the same day, only one is counted. Pick your watch's app. If it has very little for a day, the fullest app is used instead.",
+                    style = MaterialTheme.typography.bodySmall, color = muted, modifier = Modifier.padding(bottom = 8.dp)
+                )
+                (listOf("" to "The one with the most data") + model.sources.sortedBy { it.inactive }.map { it.trustKey to it.label }.distinctBy { it.first }).forEach { (pkg, label) ->
+                    val on = if (pkg.isEmpty()) model.trustFirst.isEmpty() else model.trustFirst.size == 1 && model.trustFirst[0].equals(pkg, true)
+                    Row(
+                        Modifier.fillMaxWidth().clickable { choosing = false; if (!on) onTrust(pkg) }.padding(vertical = 4.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        RadioButton(selected = on, onClick = null, modifier = Modifier.padding(8.dp))
+                        Text(label, style = MaterialTheme.typography.bodyMedium)
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { choosing = false }) { Text("Cancel") } }
+    )
 }
 
 private fun kindLabel(tab: String): String = when (tab) {

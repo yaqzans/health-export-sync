@@ -59,6 +59,13 @@ class DirectTarget(private val context: Context, private val prefs: SyncPrefs) :
         }
     }
 
+    /** Saves the app to believe first in My_Notes, where it survives a reinstall. Blank = no preference. */
+    suspend fun saveTrustFirst(app: String) {
+        val rows = withGoogle { api.readRanges(sheetId, listOf("My_Notes!A1:C500")) }.firstOrNull() ?: JSONArray()
+        check(rows.length() > 0) { "Your sheet has no My_Notes tab yet. Tap Sync now first." }
+        withGoogle { api.writeValues(sheetId, trustFirstWrite(rows, app)) }
+    }
+
     private suspend fun open(): JsEngine {
         engine?.let { return it }
         require(sheetId.isNotBlank()) { "No sheet yet. Open the app and tap Sign in with Google." }
@@ -227,6 +234,15 @@ class DirectTarget(private val context: Context, private val prefs: SyncPrefs) :
             "START_HERE_for_AI", "LLM_Packet", "Current_State", "Weekly_Summary", "Daily_Summary", "Workouts",
             "Insights", "Data_Health", "Activity", "Sleep", "Vitals", "BodyMeasurements", "Nutrition", "CycleTracking"
         )
+
+        /** Changes the value beside Trust_first, or adds that row under the last one. No other cell is touched. */
+        internal fun trustFirstWrite(rows: JSONArray, app: String): JSONArray {
+            val at = (0 until rows.length()).firstOrNull { rows.optJSONArray(it)?.optString(0).orEmpty().trim().equals("Trust_first", true) }
+            val write = if (at != null) JSONObject().put("range", "My_Notes!B${at + 1}").put("values", JSONArray().put(JSONArray().put(app)))
+            else JSONObject().put("range", "My_Notes!A${rows.length() + 1}:B${rows.length() + 1}")
+                .put("values", JSONArray().put(JSONArray().put("Trust_first").put(app)))
+            return JSONArray().put(write)
+        }
 
         /** 1 -> A, 26 -> Z, 27 -> AA. */
         fun columnLetter(n: Int): String {

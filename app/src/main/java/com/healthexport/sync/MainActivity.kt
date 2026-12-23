@@ -49,6 +49,7 @@ import com.healthexport.sync.data.maskWebAppUrl
 import com.healthexport.sync.data.parseSetupCode
 import com.healthexport.sync.engine.LocalFiles
 import com.healthexport.sync.google.AuthException
+import com.healthexport.sync.google.DirectTarget
 import com.healthexport.sync.google.GoogleAuth
 import com.healthexport.sync.google.GoogleSetup
 import com.healthexport.sync.status.Fix
@@ -477,7 +478,20 @@ fun HealthExportScreen() {
                 }
             }
 
-            if (connected && tab == Tab.SYNC && mode == SyncPrefs.MODE_GOOGLE) dashboard?.let { SourcesPanel(it) }
+            if (connected && tab == Tab.SYNC && mode == SyncPrefs.MODE_GOOGLE) dashboard?.let { d ->
+                SourcesPanel(d, onTrust = { app ->
+                    scope.launch {
+                        busy = true
+                        runCatching {
+                            check(!SyncEngine.isSyncRunning()) { "a sync is running, try again when it is done." }
+                            DirectTarget(context, prefs).saveTrustFirst(app)
+                        }
+                            .onSuccess { SyncScheduler.syncNow(context); banner = "Saved. Your numbers are being worked out again." }
+                            .onFailure { banner = "Could not save that: ${it.message}" }
+                        busy = false
+                    }
+                })
+            }
 
             val settings = !connected || tab == Tab.SYNC
             if (settings && BuildConfig.DEBUG && sdkStatus == HealthConnectClient.SDK_AVAILABLE) {

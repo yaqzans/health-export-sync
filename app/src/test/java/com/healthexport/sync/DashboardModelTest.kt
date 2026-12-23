@@ -143,6 +143,19 @@ class DashboardModelTest {
         assertTrue(m.hints.any { it.contains("5 days") })
     }
 
+    @Test fun oldImportedAndPhoneSourcesDoNotNag() {
+        val dhArr = arr(dhHead, dh("Steps", "com.casio.wac_app", 5, 98), dh("Steps", "takeout:Fitbit Air", 5, 17),
+            dh("Steps", "com.android.healthconnect.phone.jde5e24", 5, 27), dh("Steps", "com.fitbit.FitbitMobile", 5, 0))
+        val m = DashboardModel.parse(json(listOf(cs("Steps"), cs("Sleep"), cs("Resting heart rate")), dataHealth = dhArr))!!
+        assertTrue(m.hints.toString(), m.hints.isEmpty())
+        val by = m.sources.associateBy { it.pkg }
+        assertEquals("Casio Watches", by["com.casio.wac_app"]!!.label)
+        assertEquals("Fitbit Air (imported)", by["takeout:Fitbit Air"]!!.label)
+        assertEquals("Phone's own step counter", by["com.android.healthconnect.phone.jde5e24"]!!.label)
+        assertEquals(listOf("com.fitbit.FitbitMobile", "com.android.healthconnect.phone.jde5e24"), m.sources.filter { !it.inactive }.map { it.pkg })
+        assertEquals("com.android.healthconnect.phone", by["com.android.healthconnect.phone.jde5e24"]!!.trustKey)
+    }
+
     @Test fun unknownDaysSinceSortsLastNoHint() {
         val dhArr = arr(dhHead, dh("Steps", "a.b", 5, ""), dh("Steps", "c.d", 5, 1))
         val m = DashboardModel.parse(json(dataHealth = dhArr))!!

@@ -49,6 +49,8 @@ const READ_TOKEN = "";
 // Example: ["takeout", "my watch app"] prefers imported history, then your watch's app.
 // A preferred source is still skipped on a day where it has less than half of the biggest one.
 const PREFERRED_SOURCES = [];
+// The Trust_first row in My_Notes (one name, or several separated by commas) goes before this list.
+let trustedSources = PREFERRED_SOURCES;
 const ALERT_EMAIL = ""; // "" = the Google account that owns the script
 const STALE_AFTER_HOURS = 48; // email you if nothing has synced for this long
 const WEEKLY_EMAIL = true; // Monday-morning email with your brief
@@ -1021,7 +1023,7 @@ function sumWithOverlap(records, field) {
 function pickSource(sources, score) {
   if (!sources.length) return null;
   const best = (list) => list.reduce((a, b) => (score(b) > score(a) ? b : a));
-  for (const p of PREFERRED_SOURCES) {
+  for (const p of trustedSources) {
     const c = sources.filter((s) => s.toLowerCase().indexOf(p) >= 0);
     if (c.length) return best(c);
   }
@@ -1075,6 +1077,7 @@ const PROFILE_TEMPLATE = [
   ["Caffeine_alcohol_smoking", "", ""],
   ["Recent_tests", "", "Blood pressure, HbA1c, cholesterol, vitamin D... with dates"],
   ["What_I_want_help_with", "", "What you want an AI to focus on"],
+  ["Trust_first", "", "Only if several apps record the same thing: the one to believe, e.g. Fitbit. Empty = the one with the most data."],
 ];
 
 function ensureTemplates(ss) {
@@ -1101,6 +1104,7 @@ function ensureTemplates(ss) {
 }
 
 function readProfile(ss) {
+  trustedSources = PREFERRED_SOURCES;
   const p = { rows: [], age: null, sex: "", heightCm: null, stepGoal: null, sleepGoal: null, targetWeight: null, hrMax: null, hrMaxEstimated: false };
   const sh = ss.getSheetByName("My_Notes");
   if (sh && sh.getLastRow() > 1) {
@@ -1108,8 +1112,13 @@ function readProfile(ss) {
       const key = String(k || "").trim();
       const val = String(v === null || v === undefined ? "" : v).trim();
       if (!key || !val) continue;
-      p.rows.push([key, val]);
       const lk = key.toLowerCase();
+      if (lk === "trust_first") {
+        // A setting, not a fact about the person: kept out of what the AI reads as "about me"
+        trustedSources = val.toLowerCase().split(",").map((s) => s.trim()).filter(Boolean).concat(PREFERRED_SOURCES);
+        continue;
+      }
+      p.rows.push([key, val]);
       const num = parseFloat(val);
       if (lk === "age" && isFinite(num)) p.age = num;
       else if (lk === "sex") p.sex = val;
@@ -1977,7 +1986,7 @@ function writeStartHere(ss, brief, tz) {
     "Activity, Sleep, Vitals, BodyMeasurements, Nutrition: raw records (very large; usually not needed).",
     "",
     "HOW THE NUMBERS ARE BUILT",
-    `When several apps record the same metric on the same day, one source is used: ${PREFERRED_SOURCES.length ? "in this order of preference: " + PREFERRED_SOURCES.join(" > ") + ", then the most complete (a preferred source with less than half of the biggest total is skipped that day)" : "the most complete one"}. Sources_Used shows the choice. Overlapping records from one app aren't counted twice. Sources starting "takeout:" are history imported from a Google Health export.`,
+    `When several apps record the same metric on the same day, one source is used: ${trustedSources.length ? "in this order of preference: " + trustedSources.join(" > ") + ", then the most complete (a preferred source with less than half of the biggest total is skipped that day)" : "the most complete one"}. Sources_Used shows the choice. Overlapping records from one app aren't counted twice. Sources starting "takeout:" are history imported from a Google Health export.`,
     "Sleep belongs to the date you woke up. Bedtime/WakeTime come from the longest sleep session. Sleep efficiency = time asleep / time in bed.",
     "\"Unusual\" means the 7-day average is statistically outside your own previous 90 days (about 2 standard errors and at least half a standard deviation away).",
     "HR_Coverage_hrs = hours of the day with heart-rate data, a proxy for how long the watch was worn. Low coverage means steps/calories are under-counted.",

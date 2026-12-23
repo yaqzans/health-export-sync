@@ -1,5 +1,6 @@
 package com.healthexport.sync
 
+import com.healthexport.sync.google.DirectTarget
 import com.healthexport.sync.google.GoogleSetup
 import com.healthexport.sync.google.SheetsApi
 import com.healthexport.sync.google.TokenRejectedException
@@ -9,6 +10,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Response
 import okhttp3.ResponseBody.Companion.toResponseBody
+import org.json.JSONArray
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -80,6 +82,16 @@ class GoogleSetupTest {
         val got = runBlocking { GoogleSetup.lastSync(api(emptyMap(), emptyList(), rows), "s") }
         assertEquals(LocalDateTime.of(2026, 9, 20, 9, 41).atZone(ZoneId.systemDefault()).toInstant(), got)
         assertNull(runBlocking { GoogleSetup.lastSync(api(emptyMap(), emptyList()), "s") })
+    }
+
+    @Test fun trustFirstTouchesOnlyItsOwnCell() {
+        fun check(expected: String, rows: String, app: String) =
+            assertTrue(DirectTarget.trustFirstWrite(JSONArray(rows), app).similar(JSONArray(expected)))
+        // The row exists: only its value changes
+        check("""[{"range":"My_Notes!B3","values":[["a.b"]]}]""", """[["Key","Value"],["Age",23],["trust_first","x","help"]]""", "a.b")
+        // An older sheet without the row: added below the last one, blank rows in between left alone
+        check("""[{"range":"My_Notes!A5:B5","values":[["Trust_first","a.b"]]}]""", """[["Key","Value"],["Age",23],[],["Diet"]]""", "a.b")
+        check("""[{"range":"My_Notes!B2","values":[[""]]}]""", """[["Key"],["Trust_first"]]""", "")
     }
 
     @Test fun fillsTheGapButStaysWithinAYear() {

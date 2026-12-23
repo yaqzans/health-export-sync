@@ -403,6 +403,29 @@ test("l. source choice: preferred source skipped when under half of the biggest"
   assert.strictEqual(daily.find((x) => x.Date === d2).Steps, 6000);
 });
 
+test("l2. My_Notes Trust_first decides between apps, and is not a fact about the person", () => {
+  const env = setup({ tz: "Asia/Dhaka" });
+  const mk = (id, src, v, date) => ({ id, category: "Activity", date, startTime: date + "T08:00:00+06:00", endTime: date + "T20:00:00+06:00", metric: "Steps", value: v, unit: "count", details: "", source: src });
+  const d1 = localDate(localMidnight(3, 360) + 3600000, 360);
+  const rows = [mk("a", "com.fitbit.FitbitMobile", 6000, d1), mk("b", "com.google.android.apps.fitness", 6300, d1), mk("c", "takeout:Fitbit Air", 5900, d1)];
+  const steps = () => readTable(env.ss.getSheetByName("Daily_Summary")).find((x) => x.Date === d1).Steps;
+  env.post({ secret: env.token, finalize: true, rows });
+  assert.strictEqual(steps(), 6300);
+  const notes = env.ss.getSheetByName("My_Notes");
+  const at = notes.getRange(1, 1, notes.getLastRow(), 1).getValues().findIndex((r) => r[0] === "Trust_first") + 1;
+  assert.ok(at > 1, "new sheets offer the row");
+  notes.getRange(at, 2).setValue("Fitbit");
+  env.post({ secret: env.token, finalizeOnly: true });
+  assert.strictEqual(steps(), 6000);
+  notes.getRange(at, 2).setValue("takeout:fitbit, fitbit");
+  env.post({ secret: env.token, finalizeOnly: true });
+  assert.strictEqual(steps(), 5900);
+  assert.ok(!/Trust_first/i.test(String(env.ss.getSheetByName("LLM_Packet").getRange(1, 1).getValue())));
+  notes.getRange(at, 2).setValue("");
+  env.post({ secret: env.token, finalizeOnly: true });
+  assert.strictEqual(steps(), 6300, "clearing it goes back to the fullest app");
+});
+
 test("m. READ_TOKEN off by default; generic text for strangers", () => {
   const env = setup();
   const out = env.g.doGet({ parameter: { key: "" } }).getContent();

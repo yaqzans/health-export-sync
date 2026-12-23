@@ -77,7 +77,18 @@ data class Night(
     val lightMin get() = if (deepMin == null && remMin == null) null else (hours * 60 - (deepMin ?: 0.0) - (remMin ?: 0.0)).coerceAtLeast(0.0)
 }
 
-data class SourceInfo(val label: String, val pkg: String, val kinds: List<String>, val daysSince: Int?, val lastRecord: String)
+data class SourceInfo(val label: String, val pkg: String, val kinds: List<String>, val daysSince: Int?, val lastRecord: String) {
+    val imported get() = pkg.startsWith("takeout", true)
+    val isPhone get() = pkg.startsWith(PHONE_PREFIX)
+    /** Old imports, replaced phones and watches no longer worn. */
+    val inactive get() = imported || (daysSince ?: 0) > 30
+    /** What goes in Trust_first: every phone writes under its own long code, so they share one entry. */
+    val trustKey get() = if (isPhone) PHONE_PREFIX else pkg
+
+    companion object {
+        const val PHONE_PREFIX = "com.android.healthconnect.phone"
+    }
+}
 
 data class WorkoutRow(val date: String, val start: String, val type: String, val minutes: String, val avgHr: String)
 
@@ -93,7 +104,9 @@ data class DashboardModel(
     val exerciseWeekMin: Double? = null,
     val patterns: List<String> = emptyList(),
     /** The sheet's LLM_Packet cell: everything an AI needs, as text. Blank until the first sync after an update. */
-    val aiText: String = ""
+    val aiText: String = "",
+    /** Apps to believe first when several record the same thing (My_Notes, Trust_first); empty = the one with the most data. */
+    val trustFirst: List<String> = emptyList()
 ) {
     fun metric(label: String) = metrics.firstOrNull { it.label == label }
     val today get() = metrics.filter { it.today.isNotBlank() }
@@ -143,6 +156,9 @@ data class DashboardModel(
             "com.strava" to "Strava",
             "com.myfitnesspal.android" to "MyFitnessPal",
             "com.haylou.fun" to "Haylou Fun",
+            "com.yingsheng.hayloufun" to "Haylou Fun",
+            "com.casio.wac_app" to "Casio Watches",
+            "club.symmetry.application" to "Symmetry",
             "com.qcwireless.qcwatch" to "QWatch Pro",
             "com.yc.gloryfit" to "GloryFit",
             "com.veryfit.multi" to "VeryFit",
@@ -152,6 +168,9 @@ data class DashboardModel(
 
         fun sourceLabel(pkg: String): String = when {
             pkg == "com.healthexport.sync" -> "Sample data (test build)"
+            pkg.startsWith(SourceInfo.PHONE_PREFIX, true) -> "Phone's own step counter"
+            pkg.equals("takeout", true) -> "Any imported history"
+            pkg.startsWith("takeout:", true) -> pkg.substring(8).removeSuffix(" Health Connect").trim().replaceFirstChar { it.uppercase() } + " (imported)"
             else -> SOURCE_NAMES[pkg] ?: pkg.ifBlank { "Unknown app" }
         }
 
@@ -204,7 +223,7 @@ data class DashboardModel(
                 if (labels.none { it == "Resting heart rate" || it == "Average heart rate" }) hints += "No heart-rate data yet. A watch app has to share heart rate with Health Connect."
                 if ("Steps" !in labels) hints += "No step data yet. Your phone's fitness app or your watch app can share steps with Health Connect."
             }
-            sourceList.filter { (it.daysSince ?: 0) >= 3 }.forEach {
+            sourceList.filter { (it.daysSince ?: 0) >= 3 && !it.inactive && !it.isPhone }.forEach {
                 hints += "${it.label} has sent nothing for ${it.daysSince} days. Open it once so it syncs your watch."
             }
 
@@ -219,7 +238,8 @@ data class DashboardModel(
                 exerciseWeekMin = metrics.firstOrNull { it.label == "Logged exercise" }?.points
                     ?.filter { it.date < today && it.date >= today.minusDays(7) }?.sumOf { it.value },
                 patterns = patterns(o.optJSONArray("startHere")),
-                aiText = o.optJSONArray("packet")?.optJSONArray(0)?.optString(0).orEmpty()
+                aiText = o.optJSONArray("packet")?.optJSONArray(0)?.optString(0).orEmpty(),
+                trustFirst = o.optJSONArray("trustFirst")?.let { a -> (0 until a.length()).map(a::getString) }.orEmpty()
             )
         }
 

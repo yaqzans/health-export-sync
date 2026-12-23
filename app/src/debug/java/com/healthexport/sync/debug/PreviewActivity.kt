@@ -40,7 +40,7 @@ class PreviewActivity : ComponentActivity() {
                         when (tab) {
                             Tab.TODAY -> TodayTab(model)
                             Tab.TRENDS -> TrendsTab(model)
-                            Tab.SYNC -> SourcesPanel(model)
+                            Tab.SYNC -> SourcesPanel(model) { }
                         }
                         MetricSheet(metric?.let { model.metric(it) }, LocalDate.now()) { metric = null }
                     }
