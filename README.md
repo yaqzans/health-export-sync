@@ -28,6 +28,10 @@ Claude's needed a paid plan, and I found none in the Gemini app.
 Every one of them can read a table, though. So this app puts your data in a spreadsheet you own, and you share it with
 whichever AI you like.
 
+**There is no AI in the app and no subscription.** Its job is to keep your health data synced to your sheet, automatically
+and for free. You can also see your main numbers and charts in the app itself. Using an AI is optional, and you use your
+own.
+
 ## Install
 
 1. Tap [Download the app](https://github.com/yaqzans/health-export/releases/latest/download/HealthExportSync.apk) on your phone and open the file. If Android asks, allow your browser to install apps.
